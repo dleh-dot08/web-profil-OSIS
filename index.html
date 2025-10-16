@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pengenalan OSIS — SMA Contoh Nusantara</title>
+  <meta name="description" content="Pengenalan OSIS SMA Contoh Nusantara — visi, misi, struktur pengurus, kegiatan, dan cara bergabung." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --primary: #0f6ef0;
+      --muted: #6b7280;
+      --accent: #06b6d4;
+      --radius: 12px;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #0f172a; line-height: 1.45; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 56px; height: 56px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 20px;
+      box-shadow: 0 6px 18px rgba(15, 110, 240, 0.12);
+    }
+    nav a { margin-left: 12px; color: var(--muted); text-decoration: none; font-weight: 600; }
+    .hero {
+      margin-top: 12px;
+      background: linear-gradient(180deg, rgba(15,110,240,0.06), transparent);
+      border-radius: var(--radius); padding: 28px;
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+    }
+    .hero h1 { margin: 0; font-size: 28px; }
+    .hero p { margin: 8px 0; color: var(--muted); }
+    .cta { display: inline-block; background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+    .btn-outline { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--primary); background: transparent; color: var(--primary); font-weight: 700; text-decoration: none; }
+    .section { margin-top: 22px; }
+    .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 6px 18px rgba(2,6,23,0.06); }
+    .muted { color: var(--muted); font-size: 14px; }
+    footer { margin-top: 28px; padding: 16px 0; text-align: center; color: var(--muted); }
+
+    /* Struktur Organisasi */
+    .org-chart { display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
+    .org-level { display: flex; justify-content: center; align-items: center; margin: 10px 0; position: relative; }
+    .org-box {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-width: 140px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(15,110,240,0.08);
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .org-box:hover { background: #f0f6ff; transform: scale(1.02); }
+    .org-line { width: 2px; background: var(--primary); height: 20px; margin: 0 auto; }
+    .org-branch { display: flex; justify-content: center; gap: 40px; position: relative; }
+    .org-branch::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--primary); width: 100%;
+    }
+    .org-branch .org-line { height: 20px; }
+
+    /* Kontak */
+    .contact-grid { display: grid; grid-template-columns: 1fr 320px; gap: 18px; }
+    @media(max-width:800px){ .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card input, .contact-card textarea, .contact-card select {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid #e6eef9; margin-top: 6px; margin-bottom: 10px; font-size: 14px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center; z-index: 100;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: #fff; padding: 24px; border-radius: 12px; width: 320px; text-align: center;
+      position: relative; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .modal-content img {
+      width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;
+    }
+    .close-btn {
+      position: absolute; right: 10px; top: 10px; cursor: pointer; font-size: 20px; color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="brand">
+        <div class="logo">OS</div>
+        <div>
+          <div style="font-weight:700">OSIS — SMA Contoh Nusantara</div>
+          <div class="muted" style="font-size:13px">Organisasi Siswa Intra Sekolah</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">Tentang</a>
+        <a href="#struktur">Struktur</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero card">
+      <div>
+        <h1>Selamat Datang di OSIS SMA Contoh Nusantara</h1>
+        <p>OSIS adalah wadah pengembangan kepemimpinan dan kreativitas siswa. Mari bergabung dan berkontribusi!</p>
+        <div style="margin-top:12px">
+          <a class="cta" href="#struktur">Lihat Struktur</a>
+          <a class="btn-outline" href="#kontak" style="margin-left:8px">Bergabung</a>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" alt="Ilustrasi OSIS" style="width:220px;border-radius:12px;">
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="card">
+        <h2>Tentang OSIS</h2>
+        <p class="muted">Organisasi Siswa Intra Sekolah (OSIS) merupakan wadah pengembangan potensi, kepemimpinan, dan tanggung jawab sosial siswa.</p>
+      </div>
+    </section>
+
+    <!-- STRUKTUR -->
+    <section id="struktur" class="section">
+      <div class="card">
+        <h2>Struktur Organisasi OSIS</h2>
+        <p class="muted">Struktur pengurus OSIS periode 2025/2026.</p>
+
+        <div class="org-chart">
+          <div class="org-level">
+            <div class="org-box" onclick="openModal('kepala')">Kepala Sekolah</div>
+          </div>
+          <div class="org-line"></div>
+          <div class="org-level">
+            <div class="org-box" onclick="openModal('pembina')">Pembina OSIS</div>
+          </div>
+          <div class="org-line"></div>
+          <div class="org-level">
+            <div class="org-box" onclick="openModal('ketua')">Ketua OSIS</div>
+          </div>
+          <div class="org-line"></div>
+          <div class="org-branch">
+            <div>
+              <div class="org-line"></div>
+              <div class="org-box" onclick="openModal('wakil')">Wakil Ketua</div>
+            </div>
+            <div>
+              <div class="org-line"></div>
+              <div class="org-box" onclick="openModal('sekretaris')">Sekretaris</div>
+            </div>
+            <div>
+              <div class="org-line"></div>
+              <div class="org-box" onclick="openModal('bendahara')">Bendahara</div>
+            </div>
+          </div>
+          <div class="org-line"></div>
+          <div class="org-branch">
+            <div>
+              <div class="org-line"></div>
+              <div class="org-box" onclick="openModal('kesiswaan')">Bidang Kesiswaan</div>
+            </div>
+            <div>
+              <div class="org-line"></div>
+              <div class="org-box" onclick="openModal('kesenian')">Bidang Kesenian</div>
+            </div>
+            <div>
+              <div class="org-line"></div>
+              <div class="org-box" onclick="openModal('humas')">Bidang Humas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="section">
+      <div class="card contact-grid">
+        <div>
+  <h2>Ingin Bergabung atau Bertanya?</h2>
+  <p class="muted">Isi formulir singkat di samping untuk bertanya atau mendaftar menjadi anggota OSIS.</p>
+
+  <h4 style="margin-top:20px;">Kontak Pengurus</h4>
+  <div style="
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  ">
+    <!-- Ketua -->
+    <div style="
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      text-align: center;
+      padding: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    " onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+      <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Alya" alt="Ketua OSIS" style="width:70px;height:70px;border-radius:50%;object-fit:cover;margin-bottom:8px;">
+      <h3 style="margin:0;font-size:16px;">Alya Febri</h3>
+      <p style="margin:4px 0;font-size:14px;color:#6b7280;">Ketua OSIS</p>
+      <a href="https://wa.me/6281200000000" target="_blank" style="font-size:14px;color:#0f6ef0;text-decoration:none;">📞 0812-xxx-xxxx</a>
+    </div>
+
+    <!-- Humas -->
+    <div style="
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      text-align: center;
+      padding: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    " onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+      <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Agus" alt="Humas" style="width:70px;height:70px;border-radius:50%;object-fit:cover;margin-bottom:8px;">
+      <h3 style="margin:0;font-size:16px;">Agus Rahman</h3>
+      <p style="margin:4px 0;font-size:14px;color:#6b7280;">Bidang Humas</p>
+      <a href="https://wa.me/6281300000000" target="_blank" style="font-size:14px;color:#0f6ef0;text-decoration:none;">📞 0813-yyy-yyyy</a>
+    </div>
+
+    <!-- Tambahkan pengurus lain -->
+    <div style="
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      text-align: center;
+      padding: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    " onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+      <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Siti" alt="Sekretaris" style="width:70px;height:70px;border-radius:50%;object-fit:cover;margin-bottom:8px;">
+      <h3 style="margin:0;font-size:16px;">Siti Nur</h3>
+      <p style="margin:4px 0;font-size:14px;color:#6b7280;">Sekretaris</p>
+      <a href="https://wa.me/6281400000000" target="_blank" style="font-size:14px;color:#0f6ef0;text-decoration:none;">📞 0814-zzz-zzzz</a>
+    </div>
+  </div>
+</div>
+
+        <div class="contact-card">
+          <form onsubmit="handleSubmit(event)">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" required placeholder="Nama kamu...">
+            <label>Kelas</label>
+            <select id="kelas" required>
+              <option value="">Pilih kelas</option>
+              <option>X</option>
+              <option>XI</option>
+              <option>XII</option>
+            </select>
+            <label>Email / Nomor WhatsApp</label>
+            <input type="text" id="kontakinfo" required placeholder="contoh: 0812xxxxxxx">
+            <label>Pertanyaan atau Alasan Bergabung</label>
+            <textarea id="pesan" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
+            <button type="submit" class="cta" style="width:100%">Kirim Pesan</button>
+            <div id="formMsg" class="muted" style="margin-top:8px;display:none"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> OSIS SMA Contoh Nusantara</div>
+    </footer>
+  </div>
+
+  <!-- Modal Profil -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(event)">&times;</span>
+      <img id="profileImg" src="" alt="">
+      <h3 id="profileName"></h3>
+      <p class="muted" id="profileRole"></p>
+      <p id="profileDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const profiles = {
+      kepala: { nama:"Ahmad Santoso", jabatan:"Kepala Sekolah", desc:"Pemimpin SMA Contoh Nusantara dengan visi membangun karakter unggul.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Ahmad" },
+      pembina: { nama:"Rina Setyawati", jabatan:"Pembina OSIS", desc:"Membimbing seluruh kegiatan OSIS agar berjalan sesuai misi sekolah.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Rina" },
+      ketua: { nama:"Bagus Pratama", jabatan:"Ketua OSIS", desc:"Mengkoordinasikan kegiatan OSIS dan menjadi teladan bagi siswa.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Bagus" },
+      wakil: { nama:"Rani Dewi", jabatan:"Wakil Ketua", desc:"Mendampingi ketua dalam perencanaan dan pelaksanaan program OSIS.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Rani" },
+      sekretaris: { nama:"Lina Putri", jabatan:"Sekretaris", desc:"Mengatur administrasi dan dokumentasi kegiatan OSIS.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Lina" },
+      bendahara: { nama:"Yusuf Hidayat", jabatan:"Bendahara", desc:"Mengatur keuangan OSIS secara transparan dan tertib.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Yusuf" },
+      kesiswaan: { nama:"Taufik Rahman", jabatan:"Bidang Kesiswaan", desc:"Bertanggung jawab terhadap kegiatan akademik dan kedisiplinan.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Taufik" },
+      kesenian: { nama:"Maya Fitri", jabatan:"Bidang Kesenian", desc:"Mengelola kegiatan seni dan budaya di lingkungan sekolah.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Maya" },
+      humas: { nama:"Agus Rahman", jabatan:"Bidang Humas", desc:"Menjalin hubungan antara OSIS dan pihak luar.", img:"https://api.dicebear.com/7.x/adventurer/svg?seed=Agus" }
+    };
+
+    function openModal(key){
+      const p = profiles[key];
+      document.getElementById('profileImg').src = p.img;
+      document.getElementById('profileName').textContent = p.nama;
+      document.getElementById('profileRole').textContent = p.jabatan;
+      document.getElementById('profileDesc').textContent = p.desc;
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal(e){
+      if(e.target.classList.contains('modal') || e.target.classList.contains('close-btn')){
+        document.getElementById('modal').classList.remove('active');
+      }
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const kelas = document.getElementById('kelas').value;
+      const kontak = document.getElementById('kontakinfo').value;
+      const pesan = document.getElementById('pesan').value;
+      const msg = document.getElementById('formMsg');
+      const mailto = 'mailto:osis@sekolah.sch.id'
+        + '?subject=' + encodeURIComponent('Pendaftaran OSIS: ' + nama)
+        + '&body=' + encodeURIComponent(`Nama: ${nama}\nKelas: ${kelas}\nKontak: ${kontak}\n\nPesan:\n${pesan}`);
+      msg.style.display = 'block';
+      msg.textContent = 'Membuka aplikasi email untuk mengirim data...';
+      setTimeout(()=>window.location.href = mailto, 500);
+    }
+  </script>
+</body>
+</html>
